@@ -1,0 +1,10 @@
+/dist/
+/config.json
+/config.local.json
+/node_modules/
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx

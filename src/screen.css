@@ -1,0 +1,85 @@
+:root {
+  color-scheme: light;
+  --ink: #173045;
+  --muted: #4b6071;
+  --line: #cddbe3;
+  --card: #fdfefe;
+  --frost: #eef5f7;
+  --signal: #225e67;
+  --mono: "Cascadia Mono", "Aptos Mono", monospace;
+  font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  color: var(--ink);
+  background: linear-gradient(145deg, #e9f1f4 0%, #f6f8f9 46%, #e8f1ee 100%);
+}
+a { color: var(--signal); text-underline-offset: .24em; }
+a:focus-visible { outline: 2px solid var(--signal); outline-offset: 4px; }
+.masthead {
+  display: flex;
+  align-items: center;
+  gap: 1.4rem;
+  padding: .9rem clamp(.7rem, 2vw, 1.6rem);
+  border-bottom: 1px solid var(--line);
+  background: var(--card);
+}
+.brand { display: flex; align-items: center; gap: .75rem; flex: 0 0 auto; }
+.mark {
+  display: grid;
+  place-items: center;
+  width: 2.55rem;
+  aspect-ratio: 1;
+  border-radius: .48rem;
+  color: #f6f9f9;
+  background: #214456;
+  font: 600 1.28rem var(--mono);
+}
+h1, h2, p { margin: 0; }
+h1 { font-size: 1.32rem; line-height: 1.32; }
+.eyebrow, .pane-head p { font: .69rem var(--mono); letter-spacing: .11em; color: var(--muted); }
+.note { color: var(--muted); font-size: .89rem; line-height: 1.5; }
+nav { display: none; gap: .85rem; flex-shrink: 0; font-size: .86rem; }
+.workspace {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .85rem;
+  padding: .85rem;
+}
+.pane {
+  min-width: 0;
+  overflow: hidden;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: .55rem;
+  scroll-margin-top: .65rem;
+}
+.pane-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: .65rem;
+  padding: .63rem .9rem;
+  border-bottom: 1px solid var(--line);
+}
+.pane-head h2 { font-size: .94rem; margin-bottom: .22rem; }
+.pane-head a { font-size: .79rem; flex-shrink: 0; }
+iframe {
+  display: block;
+  width: 100%;
+  height: calc(100vh - 8.5rem);
+  height: calc(100dvh - 8.5rem);
+  min-height: 30rem;
+  border: 0;
+  background: var(--frost);
+}
+@media (max-width: 940px) {
+  .masthead { flex-wrap: wrap; gap: .65rem 1rem; }
+  .note { order: 3; flex-basis: 100%; }
+  nav { display: flex; margin-left: auto; }
+  .workspace { grid-template-columns: 1fr; padding: .58rem; }
+  iframe { height: 74svh; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

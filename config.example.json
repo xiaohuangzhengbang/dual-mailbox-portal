@@ -1,0 +1,7 @@
+{
+  "portalOrigin": "https://inboxes.example.com",
+  "mailboxes": [
+    { "name": "Operations", "url": "https://ops-mail.example.com/" },
+    { "name": "Support", "url": "https://support-mail.example.com/webmail/" }
+  ]
+}

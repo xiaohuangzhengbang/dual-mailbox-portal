@@ -1,0 +1,25 @@
+# Replace the hostname and certificate paths with your own already-issued certificate.
+server {
+    listen 443 ssl;
+    server_name inboxes.example.com;
+
+    ssl_certificate /etc/letsencrypt/live/inboxes.example.com/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/inboxes.example.com/privkey.pem;
+
+    root /srv/dual-mailbox/site;
+    default_type text/html;
+    include /srv/dual-mailbox/nginx/portal-headers.conf;
+
+    location = / {
+        try_files /index.html =404;
+    }
+
+    location = /screen.css {
+        types { text/css css; }
+        try_files $uri =404;
+    }
+
+    location / {
+        return 404;
+    }
+}

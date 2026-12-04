@@ -1,0 +1,13 @@
+{
+  "name": "dual-mailbox-portal",
+  "version": "1.0.0",
+  "private": true,
+  "description": "An independent, static portal for two existing SnappyMail installations",
+  "license": "MIT",
+  "engines": { "node": ">=22.1.0" },
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test",
+    "verify": "node verify.mjs"
+  }
+}
